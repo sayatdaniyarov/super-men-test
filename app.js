@@ -49,7 +49,7 @@ function commonBadges(list){
   if(P.correct>=100)award("c100",list);if(levelOf(P.xp)>=5)award("lv6",list);
   saveP();
 }
-const totalStars=()=>Object.values(P.best).reduce((s,b)=>s+(b.stars||0),0)+Object.values(store.get("sm_bookstars",{})).reduce((s,v)=>s+v,0)+Object.values(P.femoStars||{}).reduce((s,v)=>s+v,0);
+const totalStars=()=>Object.values(P.best).reduce((s,b)=>s+(b.stars||0),0)+Object.values(store.get("sm_bookstars",{})).reduce((s,v)=>s+v,0);
 
 /* ---------- Дыбыс ---------- */
 let soundOn=store.get("sm_sound",true),actx=null;
@@ -116,7 +116,7 @@ function hub(){
   <div class="chips">
     <div class="chip">${I.flame}<b>${st}</b><span>күн қатарынан</span></div>
     <div class="chip">${I.star("var(--sun)")}<b>${totalStars()}</b><span>жұлдыз</span></div>
-    <button class="chip" id="toBadges">${I.medal(true)}<b>${P.badges.length}/${BADGES.length}</b><span>марапат</span></button>
+    <button class="chip" id="toBadges">${I.medal(true)}<b>${P.badges.filter(b=>BADGES.some(x=>x.id===b)).length}/${BADGES.length}</b><span>марапат</span></button>
   </div>
   <section class="panel goal">
     <div><b>Бүгінгі мақсат</b><span>${dr>=3?"Орындалды! Жарайсың!":`Тағы ${3-dr} раунд шеш`}</span></div>
@@ -126,12 +126,12 @@ function hub(){
   <div class="subjects">
     <button class="subj s-math" data-s="math"><span class="sic">+×</span><span class="stx"><b>Математика</b><small>Өлшем бірліктері, көбейту кестесі</small></span></button>
     <button class="subj s-kaz" data-s="kaz"><span class="sic">Аә</span><span class="stx"><b>Қазақ тілі</b><small>Сөз таптары, антоним, буын</small></span></button>
-    <button class="subj s-femo" data-s="femo"><span class="sic">${typeof ICUP!=="undefined"?ICUP:""}</span><span class="stx"><b>FEMO олимпиадасы</b><small>${typeof fSolved==="function"?`${fSolved()} / ${FEMO_Q.length} есеп · олимпиада жолы`:"Олимпиада есептері"}</small></span></button>
+    <button class="subj s-rev" data-s="rev"><span class="sic">↻</span><span class="stx"><b>Қайталау</b><small>Ұзындық, масса, дыбыстар, буын, сөз мағынасы</small></span></button>
     <button class="subj s-book" data-s="book"><span class="sic">${I.book}</span><span class="stx"><b>Кітап тесті</b><small>«SUPER-МЕН» әңгімелері бойынша</small></span></button>
   </div>
   <p class="foot">Раунд сайын XP жина, жаңа деңгейлер мен марапаттарды аш!</p>`,()=>{
     bindBar();
-    document.querySelectorAll(".subj").forEach(b=>b.onclick=()=>b.dataset.s==="book"?bookHome():b.dataset.s==="femo"?femoHome():subject(b.dataset.s));
+    document.querySelectorAll(".subj").forEach(b=>b.onclick=()=>b.dataset.s==="book"?bookHome():subject(b.dataset.s));
     document.getElementById("toBadges").onclick=badges;
     const h=document.getElementById("hideInstall");if(h)h.onclick=()=>{store.set("sm_hide_install",true);h.parentElement.remove()};
   });
@@ -141,8 +141,8 @@ function hub(){
 const IDS={math:["len","time","mass","mul","mixm","blitz"],kaz:["pos","lex","syl","mixk"]};
 function subject(s){
   screen="subject";
-  go(`${topbar({back:1,title:s==="math"?"Математика":"Қазақ тілі"})}
-  <p class="lead2">${s==="math"?"Тақырыпты таңда. Әр раундта уақыт шектеулі — асық, бірақ абай бол!":"Тақырыпты таңда. Ережені оқып ал да, уақыт біткенше шеш!"}</p>
+  go(`${topbar({back:1,title:{math:"Математика",kaz:"Қазақ тілі",rev:"Қайталау"}[s]})}
+  <p class="lead2">${s==="rev"?"7 тақырып: математикадан 2, қазақ тілінен 5. Әр сұраққа 60 секунд.":s==="math"?"Тақырыпты таңда. Әр раундта уақыт шектеулі — асық, бірақ абай бол!":"Тақырыпты таңда. Ережені оқып ал да, уақыт біткенше шеш!"}</p>
   <div class="topics">${IDS[s].map(id=>{const T=TOPICS[id],b=P.best[id];
     return `<button class="topic" data-t="${id}"><span class="tbadge" style="background:${T.c}">${esc(T.badge)}</span>
     <span class="tmain"><b>${esc(T.title)}</b><small>${esc(T.sub)}</small><span class="tinfo">${I.clock}${T.blitz?"60 секунд":`${T.n} сұрақ · әр сұраққа ${QT} сек`}</span></span>
@@ -200,7 +200,7 @@ function showQ(){
       ${R.streak>=3?`<span class="combo">Комбо ×${R.streak}</span>`:""}</div>
     ${q.k==="num"?`<p class="qlabel">Бос орынды толтыр</p><div class="expr"><span>${esc(q.pre)}</span><span class="blank" id="blank">?</span><span>${esc(q.post)}</span></div>`
       :`${q.quote?`<blockquote class="quote">${hl(q.quote)}</blockquote>`:""}<h2 class="qtext">${esc(q.q)}</h2>
-       <div class="opts ${q.opts.every(o=>o.length<=3)?"three":q.opts.every(o=>o.length<=16)?"two":""}">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${i+1}</span><span>${esc(o)}</span></button>`).join("")}</div>`}
+       <div class="opts ${q.opts.length===3&&q.opts.every(o=>o.length<=3)?"three":q.opts.every(o=>o.length<=3)?"two letters":q.opts.every(o=>o.length<=16)?"two":""}">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${i+1}</span><span>${esc(o)}</span></button>`).join("")}</div>`}
     <div id="fb"></div>
   </section>
   ${q.k==="num"?`<div class="pad" id="pad">${[1,2,3,4,5,6,7,8,9,"del",0,"ok"].map(x=>`<button class="key ${x==="ok"?"k-ok":x==="del"?"k-del":""}" data-k="${x}" aria-label="${x==="del"?"Өшіру":x==="ok"?"Тексеру":x}">${x==="del"?I.del:x==="ok"?"Тексеру":x}</button>`).join("")}</div>`:""}`,()=>{
@@ -338,7 +338,7 @@ function modal(html,btns){
 function badges(){
   screen="badges";
   go(`${topbar({back:1,title:"Марапаттар"})}
-  <p class="lead2">${P.badges.length} / ${BADGES.length} марапат ашылды. Барлығын жина!</p>
+  <p class="lead2">${P.badges.filter(b=>BADGES.some(x=>x.id===b)).length} / ${BADGES.length} марапат ашылды. Барлығын жина!</p>
   <div class="bgrid">${BADGES.map(B=>{const on=P.badges.includes(B.id);return `<div class="bdg ${on?"":"lock"}">${I.medal(on)}<b>${esc(B.t)}</b><small>${esc(B.d)}</small></div>`}).join("")}</div>
   <section class="panel lvls"><h2 class="sec">Деңгейлер</h2>${LVN.map((t,i)=>`<div class="lv ${levelOf(P.xp)>=i?"on":""}"><i>${i+1}</i><span>${esc(t)}</span><small>${LV[i]} XP</small></div>`).join("")}</section>`,()=>bindBar(hub));
 }
