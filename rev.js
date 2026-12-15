@@ -109,5 +109,3 @@ Object.assign(TOPICS,{
 });
 ["rlen","rmass","rvow","rjz","rkuu","rlex","rsyl","rmix"].forEach(k=>TOPICS[k].id=k);
 IDS.rev=["rlen","rmass","rvow","rjz","rkuu","rlex","rsyl","rmix"];
-
-hub();

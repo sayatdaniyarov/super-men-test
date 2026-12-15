@@ -127,6 +127,7 @@ function hub(){
     <button class="subj s-math" data-s="math"><span class="sic">+×</span><span class="stx"><b>Математика</b><small>Өлшем бірліктері, көбейту кестесі</small></span></button>
     <button class="subj s-kaz" data-s="kaz"><span class="sic">Аә</span><span class="stx"><b>Қазақ тілі</b><small>Сөз таптары, антоним, буын</small></span></button>
     <button class="subj s-rev" data-s="rev"><span class="sic">↻</span><span class="stx"><b>Қайталау</b><small>Ұзындық, масса, дыбыстар, буын, сөз мағынасы</small></span></button>
+    <button class="subj s-tkd" data-s="tkd"><span class="sic tk">${typeof TKD_LOGO!=="undefined"?TKD_LOGO:""}</span><span class="stx"><b>Таеквондо</b><small>Аттестацияға теория сұрақтары</small></span></button>
     <button class="subj s-book" data-s="book"><span class="sic">${I.book}</span><span class="stx"><b>Кітап тесті</b><small>«SUPER-МЕН» әңгімелері бойынша</small></span></button>
   </div>
   <p class="foot">Раунд сайын XP жина, жаңа деңгейлер мен марапаттарды аш!</p>`,()=>{

@@ -1,5 +1,5 @@
-const CACHE = "super-men-v7";
-const FILES = ["./", "index.html", "books.js", "tasks.js", "app.js", "rev.js", "manifest.webmanifest",
+const CACHE = "super-men-v8";
+const FILES = ["./", "index.html", "books.js", "tasks.js", "app.js", "rev.js", "tkd.js", "manifest.webmanifest",
   "fonts/nunito-600.ttf", "fonts/nunito-700.ttf", "fonts/nunito-800.ttf", "fonts/nunito-900.ttf",
   "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
